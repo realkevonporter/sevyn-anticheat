@@ -27,6 +27,7 @@
 //! real match data to tune. DMA/AI-aimbot arms race is permanent
 //! operations, not a feature. Nothing here runs in Ring 0, ever.
 
+pub mod online;
 pub mod sha256;
 
 use sha256::sha256;

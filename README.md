@@ -79,6 +79,17 @@ Sister replacement repos live under
 [github.com/realkevonporter](https://github.com/realkevonporter) with the
 `sevyn-` prefix.
 
+## Round 2 (2026-12-27): replay forensics + online services core
+
+`src/online.rs` — replay diffing (first input/chain divergence tick pinpointed
+for appeals), input statistics (snap-reversal detection), Glicko-style ratings
+(rating + deviation; conservative estimate for matchmaking/leaderboards),
+matchmaking with wait-widened rating windows (100 + 25/s, capped 800),
+HMAC-SHA256 session tokens (verified against RFC 4231 test vector;
+constant-time compare, expiry, tamper rejection), seasonal leaderboards, and
+report triage scoring. Still no kernel driver, still server-side and
+appealable. 14 tests.
+
 ## License
 
 GPL-3.0-or-later. See [LICENSE](LICENSE). Adopted open libraries keep
