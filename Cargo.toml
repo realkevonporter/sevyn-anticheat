@@ -1,0 +1,8 @@
+[package]
+name = "sevyn-anticheat"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "Open anti-cheat core: deterministic fixed-point simulation, server-authoritative input validation, hash-chained replay verification, behavioral detection. No kernel driver, no DRM."
+
+[dependencies]

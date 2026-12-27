@@ -11,7 +11,7 @@ Sevyn ID + deterministic replay verification replacing EOS/Easy Anti-Cheat/Denuv
 > — Kevon Porter, 2026-12-26
 
 **Replaces:** Epic Online Services (free but proprietary-hosted), Easy Anti-Cheat / BattlEye (kernel-level), Denuvo (per-title DRM)
-**Status:** Planned — with Sevyn Engine online/networking maturity
+**Status:** Building — verification core implemented (deterministic sim, replay hash chain, validation, behavioral); services layer next
 
 ## Better, measurably
 
@@ -24,6 +24,28 @@ Zero Ring-0 third-party code, native on open OSes (kernel anti-cheat is the #1 b
 - **Identity:** Sevyn ID. **Services:** self-hostable lobbies/matchmaking/voice (WebRTC/Opus) — no hosted dependency that can be revoked.
 - **Verification:** server-authoritative simulation + deterministic replay verification (the engine's determinism pays off here), signed builds, behavioral/statistical detection.
 - **No kernel driver, no DRM — that is the pitch.** Appeals are transparent, with replay evidence shown to the player.
+
+## Implemented increment (2026-12-26)
+
+The verification core in `src/lib.rs`, built on making cheating
+*provable* rather than making the client trustworthy:
+
+- Deterministic fixed-point simulation (integer math only — bit-identical
+  everywhere).
+- Server-authoritative validation: clients send inputs, never positions;
+  speedhack move vectors, fire-rate, impossible aim snaps and tick-window
+  abuse are rejected with named violations.
+- Hash-chained replays (own SHA-256, FIPS vectors in tests): verification
+  re-simulates and reports the exact tick where a tampered replay
+  diverges — the evidence a player sees in a ban appeal.
+- Behavioral analysis with published thresholds (snap shots, sub-100ms
+  reactions); flags carry reasons. Aimbot fixture flags, human fixture
+  doesn't.
+- Signed-build manifest hash verification.
+
+No kernel driver, no DRM — that is the pitch. Honest limits: no
+identity/lobby/matchmaking/voice yet, no cheat-intelligence network
+effect (the trailing axis), thresholds need real match data to tune.
 
 ## Proof criteria
 
